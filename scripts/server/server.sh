@@ -19,6 +19,10 @@ if [ "$password" != "$password_confirm" ]; then
     exit 1
 fi
 
+echo "$(date) [server.sh] updating repository index..."
+./update_repository_index.sh
+echo "$(date) [server.sh] updating repository index done"
+
 echo "$(date) [server.sh] setting WiFi power saving..."
 ./set_wifi_powersave.sh
 echo "$(date) [server.sh] setting WiFi power saving done"
