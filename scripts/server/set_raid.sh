@@ -10,9 +10,22 @@ set -eu
 
 sudo apt install -y mdadm
 
-# HDDs
-dev_hdd_1="/dev/sda"
-dev_hdd_2="/dev/sdb"
+find_device() {
+    device_id=$1
+    if [ -e $device_id ]; then
+        echo $(readlink -f "$device_id")
+    else
+        echo "$device_id does not exist" 1>&2
+        exit 1
+    fi
+}
+
+# expected HDDs by ID
+dev_id_1="/dev/disk/by-id/ata-WDC_WD50NDZW-11BCSS0_WD-WXB2DA5RDYXH"
+dev_id_2="/dev/disk/by-id/ata-WDC_WD50NDZW-11BCSS1_WD-WX92D854V89R"
+# corresponding devices
+dev_hdd_1=$(find_device $dev_id_1)
+dev_hdd_2=$(find_device $dev_id_2)
 # RAID device
 dev_raid="/dev/md0"
 # RAID mount dir

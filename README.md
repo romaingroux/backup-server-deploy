@@ -10,8 +10,8 @@ The scripts were written for and tested on:
 
 - Raspberry Pi 5 Model B
 - Raspberry Pi OS based on Debian 13 (trixie)
-- two USB hard drives, visible as `/dev/sda` and `/dev/sdb`, used as the two
-  members of the RAID 1 array
+- two USB hard drives, used as the two members of the RAID 1 array and
+  identified by their persistent names in `/dev/disk/by-id/`
 
 ## Repository layout
 
@@ -35,7 +35,13 @@ The scripts are a **one-shot deployment** for a freshly installed Raspberry Pi. 
 
 ## Server deployment
 
-On a fresh Raspberry Pi OS installation, with both drives plugged in and a user able to run `sudo`:
+`scripts/server/set_raid.sh` only accepts the two drives named by `dev_id_1` and `dev_id_2`, and stops before erasing anything if one of them is not connected. For other drives, set these two variables to the `ata-...` names listed for the whole drives (not the `-part1` entries) by:
+
+```bash
+ls -l /dev/disk/by-id/
+```
+
+Then, on a fresh Raspberry Pi OS installation, with both drives plugged in and a user able to run `sudo`:
 
 ```bash
 scp -r scripts/server/ <user>@<pi>:~/deploy/
@@ -48,7 +54,7 @@ cd ~/deploy/server
 
 The result is:
 
-- a RAID 1 array `/dev/md0` on `/dev/sda1` and `/dev/sdb1`, with an ext4 filesystem labelled `nas-raid` mounted at `/mnt/nas-raid`
+- a RAID 1 array `/dev/md0` on the first partition of each of the two drives, with an ext4 filesystem labelled `nas-raid` mounted at `/mnt/nas-raid`
 - a group `nas` and a user, member of that group, registered as a Samba user
 - a directory `/mnt/nas-raid/shared` owned by `root:nas` with mode `2770`, exported by Samba as `shared` to the members of group `nas`
 - WiFi power saving disabled, which otherwise freezes SSH sessions after a few minutes of inactivity
@@ -57,7 +63,7 @@ The result is:
 
 - `set_wifi_powersave.sh` writes a NetworkManager drop-in disabling WiFi power saving.
 - `set_users.sh <group> <user>` creates the group and the user, without home directory, and adds the user to the group.
-- `set_raid.sh <mount dir>` installs mdadm, wipes both drives, creates one RAID partition per drive, builds the RAID 1 array, formats it as ext4 and mounts it through `/etc/fstab` by filesystem UUID.
+- `set_raid.sh <mount dir>` installs mdadm, checks that the two expected drives are connected, wipes both drives, creates one RAID partition per drive, builds the RAID 1 array, formats it as ext4 and mounts it through `/etc/fstab` by filesystem UUID.
 - `set_smb.sh <mount dir> <user> <group>` installs Samba and sets
 the `smb` service running with a shared directory on the array.
 
