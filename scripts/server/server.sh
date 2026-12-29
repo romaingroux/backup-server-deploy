@@ -16,3 +16,8 @@ echo "$(date) [server.sh] setting WiFi power saving done"
 echo "$(date) [server.sh] setting RAID..."
 ./set_raid.sh "$dir_raid"
 echo "$(date) [server.sh] setting RAID done"
+
+# set up build tools
+echo "$(date) [server.sh] setting build tools..."
+./set_build_tools.sh
+echo "$(date) [server.sh] setting build tools done"
