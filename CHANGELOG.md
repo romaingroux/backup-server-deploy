@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-29
 
 The project changes scope and name: it no longer deploys a NAS but prepares a
 Raspberry Pi as a backup server, and is renamed from `nas-deploy` to
